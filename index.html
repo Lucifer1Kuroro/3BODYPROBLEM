@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Трисолярис // Хаотичная система трёх тел</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scanline"></div>
+    <main class="layout">
+      <header class="panel title-panel">
+        <h1>VR-Терминал: <span>ТРИСОЛЯРИС / THREE-BODY CHAOS</span></h1>
+        <p>
+          Физическая N-body симуляция: орбиты непредсказуемы, камера вращается, свет от звёзд динамически
+          меняется.
+        </p>
+      </header>
+
+      <section class="panel controls-panel">
+        <div class="time-display">
+          <div>
+            <span class="label">Симуляционное время</span>
+            <span id="simDate" class="value">—</span>
+          </div>
+          <div>
+            <span class="label">Скорость</span>
+            <span id="timeMode" class="value">Реалтайм</span>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button data-speed="-6">⏪ -6x</button>
+          <button data-speed="-2">◀ -2x</button>
+          <button data-speed="-1">◀ -1x</button>
+          <button data-speed="0">⏸</button>
+          <button data-speed="1">▶ 1x</button>
+          <button data-speed="3">▶ 3x</button>
+          <button data-speed="8">⏩ 8x</button>
+        </div>
+
+        <label class="slider-wrap">
+          Точная перемотка (дни)
+          <input id="scrubber" type="range" min="-1800" max="1800" value="0" step="1" />
+          <small>Меняет временной оффсет для быстрого перехода по эпохам.</small>
+        </label>
+      </section>
+
+      <section class="panel system-panel">
+        <h2>3D окно системы (хаотичные орбиты)</h2>
+        <canvas id="systemCanvas" width="960" height="500"></canvas>
+      </section>
+
+      <section class="panel stats-panel">
+        <h2>Статус Трисоляриса</h2>
+        <ul>
+          <li><span>Температура поверхности</span><strong id="tempValue">—</strong></li>
+          <li><span>Радиационный индекс</span><strong id="radValue">—</strong></li>
+          <li><span>Стадия цивилизации</span><strong id="civStage">—</strong></li>
+          <li><span>Текущая эпоха</span><strong id="era">—</strong></li>
+        </ul>
+        <p id="eventLog" class="event-log">Лог: запуск гравитационного интегратора…</p>
+      </section>
+
+      <section class="panel surface-panel">
+        <h2>3D вид с поверхности планеты</h2>
+        <canvas id="surfaceCanvas" width="960" height="280"></canvas>
+      </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
