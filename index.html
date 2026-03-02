@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Трисолярис // Эпохи</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scanline"></div>
+    <main class="layout">
+      <header class="panel title-panel">
+        <h1>VR-Терминал: <span>ЗАДАЧА ТРЁХ ТЕЛ</span></h1>
+        <p>Симуляция трисолярной системы и выживания цивилизации.</p>
+      </header>
+
+      <section class="panel controls-panel">
+        <div class="time-display">
+          <div>
+            <span class="label">Симуляционное время</span>
+            <span id="simDate" class="value">—</span>
+          </div>
+          <div>
+            <span class="label">Режим</span>
+            <span id="timeMode" class="value">Реалтайм</span>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button data-speed="-20">⏪ -20x</button>
+          <button data-speed="-5">◀ -5x</button>
+          <button data-speed="-1">◀ -1x</button>
+          <button data-speed="0">⏸ Пауза</button>
+          <button data-speed="1">▶ 1x</button>
+          <button data-speed="5">▶ 5x</button>
+          <button data-speed="20">⏩ 20x</button>
+        </div>
+
+        <label class="slider-wrap">
+          Точная перемотка
+          <input id="scrubber" type="range" min="-500" max="500" value="0" step="1" />
+          <small>Сдвиг относительно базовой эпохи (в днях)</small>
+        </label>
+      </section>
+
+      <section class="panel system-panel">
+        <h2>Окно планетной системы</h2>
+        <canvas id="systemCanvas" width="960" height="500" aria-label="Трёхмерная схема системы"></canvas>
+      </section>
+
+      <section class="panel stats-panel">
+        <h2>Планета: Трисолярис</h2>
+        <ul>
+          <li><span>Температура поверхности</span><strong id="tempValue">—</strong></li>
+          <li><span>Радиационный индекс</span><strong id="radValue">—</strong></li>
+          <li><span>Стадия цивилизации</span><strong id="civStage">—</strong></li>
+          <li><span>Текущая эпоха</span><strong id="era">—</strong></li>
+        </ul>
+        <p id="eventLog" class="event-log">Лог: ожидание расчётов…</p>
+      </section>
+
+      <section class="panel surface-panel">
+        <h2>Вид с поверхности</h2>
+        <canvas id="surfaceCanvas" width="960" height="280" aria-label="Вид неба с поверхности"></canvas>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
